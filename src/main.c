@@ -4,7 +4,7 @@
 typedef struct {
     char genreBuku[50];
     int terjual;
-}dataGenre;
+} dataGenre;
 
 dataGenre daftarGenre[100];
 int jumlahData = 0;
@@ -51,13 +51,18 @@ void simpanFile(){
 
 void ubahData(){
 
+    if (jumlahData == 0){
+        printf ("Belum Ada Data\n");
+        return;
+    }
+
     int nomor;
 
     printf("Pilih Nomor Data Yang Mau Diubah: ");
     if (scanf("%d", &nomor) != 1 || nomor < 1 || nomor > jumlahData) {
-    printf("Nomor Data Tidak Valid!\n");
-    while (getchar() != '\n');
-    return;
+        printf("Nomor Data Tidak Valid!\n");
+        while (getchar() != '\n');
+        return;
     }
 
     int idx = nomor - 1;
@@ -139,11 +144,23 @@ void cariData(){
         if (strstr (daftarGenre[i].genreBuku, cari) != NULL){
             printf ("%d. %s | Terjual: %d\n", i + 1, daftarGenre[i].genreBuku, daftarGenre[i].terjual);
         }
-        
     }
-    
-    
+}
 
+void tampilkanData(){
+
+    if (jumlahData == 0){
+        printf ("Belum Ada Data\n");
+        return;
+    }
+
+    printf ("========================\n");
+
+    for (int i = 0; i < jumlahData; i++){
+        printf ("%d | %s | %d \n", i + 1, daftarGenre[i].genreBuku, daftarGenre[i].terjual);
+    }
+
+    printf ("========================\n");
 }
 
 void dataContoh(){
@@ -164,6 +181,7 @@ int main (){
         printf ("4. Muat Dari File\n");
         printf ("5. Lihat Genre Sedang Tren\n");
         printf ("6. Panggil Data\n");
+        printf ("7. Tampilkan Data\n");
         printf ("0. Keluar\n");
         printf ("Masukan Pilihan: ");
         scanf ("%d", &pilihan);
@@ -181,12 +199,15 @@ int main (){
                 break;
             case 6: cariData();
                 break;
-            case 0: simpanFile();
+            case 7: tampilkanData();
+                break;    
+            case 0:
+                printf ("Pemograman Telah Selesai");
+                return 0;
             default:
                 break;
         }
     }
     while (pilihan != 0);
-        return 1;
-
+    return 1;
 }
