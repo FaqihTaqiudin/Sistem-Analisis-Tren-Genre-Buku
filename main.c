@@ -1,28 +1,33 @@
 #include <stdio.h>
 #include <string.h>
 
-struct {
-    char genreBuku [50];
+typedef struct {
+    char genreBuku[50];
     int terjual;
-}daftarBuku;
+}dataBuku;
 
+dataBuku daftarBuku[100];
 int jumlahData = 0;
 
-int tambahData (char isiGenre [50]; int isiTerjual [50];){ //untuk memasukan data yang baru
+void tambahData (dataBuku daftarBuku[], int *jumlahData){ //untuk memasukan data yang baru
 
     printf ("Masukan Nama Genre:");
-    if (scanf (" %c") != 1, &char isiGenre){
-        printf ("Data Tidak Valid");
-        return 1;
+    if (scanf (" %49[^\n]", daftarBuku[*jumlahData].genreBuku) != 1){
+        printf ("Data Tidak Valid!\n");
+        while (getchar() != '\n');
+        return;
     }
     printf ("Masukan Jumlah Buku yang Terjual:");
-    if (scanf (" %d") !=1 , &int isiTerjual){
-        printf ("Data Tidak Valid");
-        return 1;
+    if (scanf (" %d", &daftarBuku[*jumlahData].terjual) != 1 ){
+        printf ("Data Tidak Valid!\n");
+        while (getchar() != '\n');
+        return;
     }
+    (*jumlahData)++;
+    printf ("Data Berhasil Dimasukan\n");
 }
 
-void simpanFile(){ //menyimpan
+void simpanFile(){ //menyimpan      
     FILE *file = fopen ("data_penjualan_buku.txt", "w");
     if (file == NULL){
         printf ("Tidak ada file yang diisi.");
@@ -30,7 +35,7 @@ void simpanFile(){ //menyimpan
     }
 
     for (int i = 0 ; i < jumlahData ; i++){
-        fprintf(file, "%s;%d\n", daftarBuku[i].genre, daftarBuku[i].terjual);
+        fprintf(file, "%s;%d\n", daftarBuku[i].genreBuku, daftarBuku[i].terjual);
     }
 
     fclose (file);
@@ -38,14 +43,23 @@ void simpanFile(){ //menyimpan
 }
 
 void ubahData(){ //untuk mengubah data
-    printf ("Pilih Data Yang Mau Di Ubah: ")
-    if (scanf ("%d") <= 0){
-        printf ("Data Tidak Valid");
-        return;
+    int nomor;
+    printf("Pilih Nomor Data Yang Mau Diubah (1 - %d): ", jumlahData);
+    if (scanf("%d", &nomor) != 1 || nomor < 1 || nomor > jumlahData) {
+    printf("Nomor Data Tidak Valid!\n");
+    while (getchar() != '\n');
+    return;
     }
-    if (scanf ("%d") > 0){
-        
-    }
+
+    int idx = nomor - 1;
+    
+    printf("Masukan Nama Genre Baru: ");
+    scanf(" %49[^\n]", daftarBuku[idx].genreBuku);
+
+    printf("Masukan Jumlah Terjual Baru: ");
+    scanf("%d", &daftarBuku[idx].terjual);
+
+    printf("Data berhasil diubah!\n");
 }
 
 void cariData(){ //manggil data
@@ -54,14 +68,14 @@ void cariData(){ //manggil data
 
 void urutan(){
     for (int i = 1; i <= jumlahData; i++){
-        key = daftarBuku[i];
+       dataBuku key = daftarBuku[i];
         int j = i - 1;
 
-        while (j >= 0 && daftarBuku [j] > key ){
-            daftarBuku [j + 1] = daftarBuku [j];
+        while (j >= 0 && daftarBuku[j].terjual < key.terjual) {
+            daftarBuku[j + 1] = daftarBuku[j];
             j = j - 1;
         }
-        daftarBuku [j - 1] = key;
+        daftarBuku[j + 1] = key;
     }
 }
 
@@ -69,23 +83,30 @@ void tren(){
 
 }
 
+void dataContoh(){
+
+}
+
 int main (){
+
+    int pilihan;
 
     do {
         printf ("1. Masukan Data\n");
         printf ("2. Ubah Data\n");
-        printf ("3.");
-        printf ("4.");
+        printf ("3. Simpan File\n");
+        printf ("4.Muat File\n");
         printf ("5. Lihat Genre Sedang Tren\n");
-        printf ("0.");
-        printf ("");
+        printf ("0.\n");
+        printf ("Masukan Pilihan:\n");
+        scanf ("%d", &pilihan);
 
-        switch (expression){
-            case 1: tambahData();
+        switch (pilihan){
+            case 1: tambahData(daftarBuku, &jumlahData);
                 break;
             case 2: ubahData();
                 break;
-            case 3:
+            case 3: simpanFile();
                 break;
             case 4:
                 break;
@@ -95,7 +116,7 @@ int main (){
                 break;
         }
     }
-    while (scanf("%d") < 0);
+    while (pilihan != 0);
         return 1;
 
 }
