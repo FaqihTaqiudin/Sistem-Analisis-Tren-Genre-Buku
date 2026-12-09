@@ -93,11 +93,14 @@ void muatDariFile(){
 
     if (jumlahData == 0) {
         printf("File kosong.\n");
-    } else {
+    }
+    else {
+
         printf("\n=== DATA BERHASIL DIMUAT (%d Data) ===\n", jumlahData);
         for (int i = 0; i < jumlahData; i++) {
             printf("%d. %s | Terjual: %d\n", i + 1, daftarGenre[i].genreBuku, daftarGenre[i].terjual);
         }
+        
     }
 }
 
@@ -127,23 +130,32 @@ void tren(){
     printf ("Genre yang Sedang Tren: %s", daftarGenre[0].genreBuku);
 }
 
-void cariData(){
-
-    char cari[50];
+void cariData() {
+    int cari;
+    int ditemukan = 0;
 
     if (jumlahData == 0) {
         printf("Belum ada data.\n");
         return;
     }
 
-    printf("Masukan Genre yang Dicari: ");
-    scanf(" %49[^\n]", cari);
+    printf("Masukan Nomor Genre yang Dicari: ");
+    if (scanf("%d", &cari) != 1) {
+        printf("Input harus angka!\n");
+        while (getchar() != '\n');
+        return;
+    }
 
-    for (int i = 0; i < jumlahData; i++){
-        
-        if (strstr (daftarGenre[i].genreBuku, cari) != NULL){
-            printf ("%d. %s | Terjual: %d\n", i + 1, daftarGenre[i].genreBuku, daftarGenre[i].terjual);
+    for (int i = 0; i < jumlahData; i++) {
+        if (i + 1 == cari) {
+            printf("%d. %s | Terjual: %d\n", i + 1, daftarGenre[i].genreBuku, daftarGenre[i].terjual);
+            ditemukan = 1;
+            break;
         }
+    }
+
+    if (ditemukan == 0) {
+        printf("Data nomor %d tidak ada.\n", cari);
     }
 }
 
@@ -163,9 +175,6 @@ void tampilkanData(){
     printf ("========================\n");
 }
 
-void dataContoh(){
-
-}
 
 int main (){
 

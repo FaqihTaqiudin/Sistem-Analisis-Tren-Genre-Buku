@@ -1,0 +1,5 @@
+Horror;54
+Romance;43
+Sci-Fi;49
+Fantasy;29
+self-Improvement;84
