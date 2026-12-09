@@ -51,7 +51,7 @@ Seluruh implementasi program berada di file utama (`main.c`):
 * [Pernyataan Penggunaan AI dan Sumber Belajar](docs/penggunaan-ai.md)
 
 ## 5. Video Presentasi // belom
-* Tautan Video Demo (Maks. 3 Menit): [Tonton Video Presentasi]()
+* Tautan Video Demo (Maks. 3 Menit): [Tonton Video Presentasi](https://youtu.be/dgDAGg5LgI0?si=Xi8S_4K0hLa0hV3k)
 
 ## 6. Keterbatasan dan Pustaka yang Digunakan
 * **Keterbatasan:** tidak bisa mencari barang menggunakan kata kunci nama, jika ada nama genre yang sama, akan menjadi data baru, dan Tidak bisa menghapus daftar barang yang tercantum.
